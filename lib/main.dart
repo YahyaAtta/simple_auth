@@ -1,3 +1,4 @@
+import 'package:app_settings/app_settings.dart';
 import 'package:flutter/material.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:simple_auth/home.dart';
@@ -34,6 +35,15 @@ Future<bool> authenticate(BuildContext context) async {
           context: context,
           builder: (context) => AlertDialog(
             title: Text("Alert"),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  AppSettings.openAppSettings(type: AppSettingsType.security);
+                },
+                child: Text("OK"),
+              ),
+              TextButton(onPressed: () {}, child: Text("Cancel")),
+            ],
             content: Text(
               "Biomertics is not Enabled please enable in Settings Security Biomertics Either Fingerprint or Face Unlock",
             ),
